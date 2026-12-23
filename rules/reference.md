@@ -5,7 +5,7 @@ Narrow tips from the claude-orchestrator field reports, read on demand: the sess
 ## Handoffs and items
 
 - **When `/clear` pays:** at an item boundary, a fresh session (~35k after reading the handoff) is cheaper when (context − 35k) × the item's expected calls exceeds ~1M cache-read tokens. A review, fix and commit item runs ~45–50 calls, so from ~55k up a fresh session costs less. Put the estimate in the picker option.
-- **Item size:** five sessions (2026-10-14 to 10-17) each ended one item or one typed prompt at 241–328k; one prompt ran from 38k to 266k, and a step that wrote ~60 KB of new code reached 203k.
+- **Item size:** five sessions (2026-10-14 to 10-17) each ended one item or one typed prompt at 241–328k; one prompt ran from 38k to 266k, and a step that wrote ~60 KB of new code reached 203k. Your own output fills the context too: in two sessions that kept their reads small (2026-11-04 and 11-05), output tokens were 57% and 56% of the context growth. Count the planned writes, not only the reads, when placing the boundary.
 - **Context figures:** two pickers (2026-10-28) guessed the context at 95k and ~110k; it was 143k and 205k. 11 of 20 field reports (2026-10-26 to 10-30) passed 145k, most within one item that started near 40k, mostly from whole reads of core files, diffs, notebook dumps and probe output.
 - **`/clear` as a closing sentence** was passed over four times while one session ran on to 223k; as a picker option it is taken.
 - **Boundaries:** a handoff that ends the item at "gate green" fell short twice: the live check and the review each added a fix round. A step with a large dump read plus a large write ends at "review done, before rewrite", with the findings in the handoff. A running delegate round is a natural handoff point: the next session runs `delegate wait`.
@@ -23,6 +23,7 @@ Narrow tips from the claude-orchestrator field reports, read on demand: the sess
 - **Hand-paste loops:** a user posting prepared texts one by one is a new item. Make "`/clear`, then `/next`" an option in the picker that closes the first answer.
 - **Handoff size:** two 29–31 KB handoffs, mostly done-item history, cost ~8k tokens per resume.
 - **Gates in handoffs:** list each gate with its interpreter and env, plus a one-line scratch-venv recipe; a file regenerated with provenance names the env that produced it (two sessions lost 6 calls and a 5 min rerun between them). A full `pytest -x` once stopped at test 188 of 531 on a known failure, so give the ready `--deselect` flag. `delegate` is on PATH only after `install.sh --bin`, so write its full path. Run each gate command once before writing it in: a `--dump` gate broke when its data moved.
+- **Inputs outside the repo:** when a kept script or a gate reads a file under `/tmp` or a scratchpad, the handoff carries the command that rebuilds that file (source, pinned commit). One project's input had no rebuild line on 2026-11-04 and was gone from `/tmp` on 11-05.
 - **Gates outside the project venv:** a gate that needs a package the venv lacks (Playwright, a browser) names the interpreter's path, or the next session spends calls finding it. Past ones are in the `verify` field of `~/.cache/claude-delegate/runs/<repo>/*/meta.json`.
 - **Steps that need another vendor:** a handoff that names a review or followup gives the inline fallback beside it (which modules to read whole, which outputs to check against each other), so a session without delegation doesn't improvise.
 - **Review pages:** a page built during a delegate wait and checked in a browser took one session from 45k to 159k, well above the ~10–15k per step the rules assume. The handoff's next step stops at "page built and handed to the user" and lists applying the picks separately.
@@ -108,6 +109,7 @@ Narrow tips from the claude-orchestrator field reports, read on demand: the sess
 ## Edits
 
 - For several changes in one sentence, replace the whole sentence: overlapping pairs each match once and still eat text.
+- **Slice rewrites:** replacing everything between two markers swallowed a heading in one handoff and a binding decision in another (2026-10-26, 11-11). Anchor on two explicit headings, print the lines being removed, and assert that every heading and binding line you mean to keep is still there.
 - A file seen only through Bash (`cat`, `sed -n`) can't take the Edit tool, which needs a Read first; use the Python exact-match replace. Never send a verify in the same message as the Edits it checks.
 - A script that rewrites a structured file (JSON, a notebook, hand-formatted config) edits at text level or matches its `indent`: a re-serialised notebook turned a 199-line diff into 1,477.
 - For before/after checks, use `git show HEAD:path > tmp`, not `git stash`, which unstaged `git mv` renames.

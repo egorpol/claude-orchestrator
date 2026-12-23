@@ -74,11 +74,16 @@ bash -n install.sh
 
 ## Field reports, releases, open items
 
-- **Folding in field reports:** once a week, list `feedback/*.md` newer than the last "fold in" commit. For each lesson:
+- **Folding in field reports:** once a week, list the reports whose session id isn't in `docs/field-results.md` (command below). Don't go by date: a report written while a fold-in was under way is older than its commit, and two were missed that way until 2026-12-23. Add a report's row and its lessons in the same fold-in. For each lesson:
   - a new tip needs 2+ reports. A rule for every session goes into `rules/hygiene.md`, or into `rules/delegation.md` if it is about delegating; delegate workflow goes into the matching topic file in `skills/delegate/reference/` or `templates/`;
   - a lesson from one report waits in the dated list in `docs/field-results.md` until a second report repeats it;
   - a rule that already exists and is broken in 2+ reports gets mechanised (a hook, a CLI check or a printed figure), not reworded;
   - a CLI or hook bug becomes a fix plus a test, from one report.
+
+  ```bash
+  # prints id and path; the 2026-10-09 identity report has no id and is in as 4994250f
+  for f in feedback/20*.md; do id=$(grep -oE 'session[^`]{0,30}`[0-9a-f]{8}' "$f" | head -1 | tail -c 9); grep -q "${id:-no-id}" docs/field-results.md || echo "${id:-no-id} $f"; done
+  ```
 
   Adherence to the rules is measured once after the experiment's freeze, on orchestrator sessions only; a rule that isn't followed is then dropped or mechanised (picked 2026-11-10).
 

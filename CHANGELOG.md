@@ -10,6 +10,8 @@ The default install symlinks the skills into `~/.claude/skills/`, so an installe
 
 - `delegate cost` prices Claude Opus 5.6, Fable 5.2, Sonnet 5.6 and Sonnet 5.5, which it listed as unpriced (rates as of 2026-12-10).
 - The `claude-sonnet` delegate is rated as Sonnet 5.6 at medium effort, the model and effort that the Agent tool's `sonnet` alias now starts; it was Sonnet 5.5 at high.
+- Topic tips from two late field reports: own output counts toward the context boundary, inputs outside the repo get a rebuild command in the handoff, and slice rewrites assert the lines they keep.
+- README's figures cover 94 field-result sessions (one 2026-10-26 session had been missed): idle rebuilds are 6.3% of units, and 23.6k units per call is unchanged.
 
 ## [0.4.0] - 2026-11-23
 

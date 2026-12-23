@@ -52,6 +52,7 @@ Numbers come from `delegate cost --session` on each session's transcript and inc
 | 2026-10-23 | 48c1baa2 | orchestrator | 89 | 275k | 2.83M | 31.8k | 0 |
 | 2026-10-26 | e464ce15 | claude-only | 80 | 198k | 1.82M | 22.7k | 0 |
 | 2026-10-26 | dedf3bca | orchestrator | 49 | 160k | 1.06M | 21.7k | 0 |
+| 2026-10-26 | f4a60ac1 | orchestrator | 51 | 148k | 1.04M | 20.3k | 0 |
 | 2026-10-27 | f8cd3c54 | excluded | 47 | 124k | 0.83M | 17.6k | 0 |
 | 2026-10-27 | 2c6e8689 | orchestrator | 95 | 195k | 1.97M | 20.8k | 0 |
 | 2026-10-27 | 81e2256b | excluded | 61 | 157k | 1.22M | 19.9k | 0 |
@@ -98,7 +99,7 @@ Numbers come from `delegate cost --session` on each session's transcript and inc
 | 2026-11-06 | ab7c82cd | orchestrator | 42 | 189k | 1.31M | 31.2k | 0 |
 | 2026-11-11 | 2585024c | claude-only | 40 | 147k | 0.93M | 23.2k | 0 |
 
-93 sessions, 6,292 calls, 165.7M cost units; idle rebuilds 10.6M (6.4%). The 92 sessions after the marathon averaged 23.6k units per call; the 24 added after the freeze, 24.7k.
+94 sessions, 6,343 calls, 166.7M cost units; idle rebuilds 10.6M (6.3%). The 93 sessions after the marathon averaged 23.6k units per call; the 24 added after the freeze, 24.7k.
 
 ## 2026-10-10
 
@@ -464,7 +465,7 @@ The delegate topic files and brief templates now carry rules and reasons. These 
 
 ## 2026-11-04: one session, one project
 
-Closed with `/field-report`; folded in on 2026-11-04. It started inside the preregistration's confirmatory window, so the section first carried lessons only. Mode: claude-only. Numbers from `delegate cost --session <id>`, added on 2026-11-22, after the freeze; Claude 7d is the share left at report time, on Max. A second 11-04 report (a3f58c58, orchestrator) was written 29 minutes before this fold-in and missed by it and by the later ones, which list only reports newer than the last fold-in commit; its row is below, and its lessons wait for the next fold-in.
+Closed with `/field-report`; folded in on 2026-11-04. It started inside the preregistration's confirmatory window, so the section first carried lessons only. Mode: claude-only. Numbers from `delegate cost --session <id>`, added on 2026-11-22, after the freeze; Claude 7d is the share left at report time, on Max. A second 11-04 report (a3f58c58, orchestrator) was written 29 minutes before this fold-in and missed by it and by the later ones, which list only reports newer than the last fold-in commit; its row is below, and its lessons were folded in on [2026-12-23](#2026-12-23-two-late-reports).
 
 | session | delegates | calls | context at end | cost units | units per call | idle rebuild | Claude 7d |
 |---|---|---:|---:|---:|---:|---|---:|
@@ -513,6 +514,20 @@ Closed with `/field-report`; folded in on 2026-11-18, the only field report sinc
 - **Subagent cost was out of sight.** The session ran Claude subagents for one item, and its report skeleton showed main-thread figures only: `summarise_session` keeps its historical fields main-only, and nothing printed the rest, so the report's author had to sum the subagent transcripts by hand. `delegate cost --session` now prints a `subagents:` line (transcripts, calls, tokens, peak context, cost units, the ratio to the main thread and the share of the session), the skeleton adds a `Subagents` line to its session paragraph, and the `token_usage.jsonl` row gets a `subagents` object. The main-only fields are unchanged. On a session of this repo with 12 subagent transcripts, the main thread held 247,107 of 13,559,192 cost units (1.8%).
 - **Pickers worded in internals.** A picker phrased in the reader's internals came back as "why does it matter?", and the re-ask that led with the consequence was answered at once. With the 2026-10-17 report (a hosting picker came back as a question about how others host) and three pickers in a row in a 2026-11-07 session of this repo, this is now a Decisions tip in `rules/reference.md`: lead with what changes for the user against what runs today.
 
+## 2026-12-23: two late reports
+
+Two reports were written before a fold-in's commit but not read by it, and every later fold-in listed only reports newer than the last such commit: a3f58c58 (2026-11-04; its row has been in since 2026-11-22) and f4a60ac1 (2026-10-26, found by matching session ids). The fold-in rule in `CLAUDE.md` now matches ids. Numbers from `delegate cost --session <id>`. Claude 7d is the share left at report time, on Max.
+
+| session | delegates | calls | context at end | cost units | units per call | idle rebuild | Claude 7d |
+|---|---|---:|---:|---:|---:|---|---:|
+| f4a60ac1, ddt_1_vol_11: live viewer check, then a lint script (orchestrator) | none | 51 | 148k | 1.04M | 20.3k | none | 99 |
+
+- **Own output filled the context.** a3f58c58 kept its reads small and still passed 120k before its main write. Output was 57% of its context growth, and 56% in 802739f7, whose report says the same. `rules/reference.md` now says to count planned writes when placing a boundary.
+- **Slice rewrites drop lines.** f4a60ac1 lost a heading from its handoff, and 2585024c a binding decision. The tip moved from the waiting list into `rules/reference.md`.
+- **An input outside the repo with no rebuild command.** a3f58c58's report flagged the file, and 802739f7 found it gone from `/tmp`. Now a tip in `rules/reference.md`.
+- **To mechanise: handoffs that point at things that don't work.** Four reports: a venv in a per-session scratchpad (2026-10-19), a gate on data that had been removed (10-30), a script that didn't parse (11-04) and a README that doesn't exist (11-05). The rule that commands run as written exists, and two of the reports ask for the same check, so `delegate handoff-check` (paths named in `HANDOFF.md` exist, scripts parse) is no longer "not adopted". It is not built yet.
+- **Left for the adherence measure: status lines.** a3f58c58 went 11 minutes and 23 tool calls without text, and three 2026-10 reports record misses too. Whether the rule gets a hook or goes is decided there.
+
 ## Waiting for a second report
 
 Lessons from a single field report, kept until a second report repeats one (fold-in rules in CLAUDE.md); a repeat moves it into the rules, a topic file or a template.
@@ -540,7 +555,15 @@ From the report of 2026-11-11 (folded in 2026-11-18):
 
 - Subagents in place of a delegate: the picker quotes an estimated cost per option; each subagent brief carries the reads rule (outline, `grep -n`, line ranges) and a stop point near ~150k context, and names the model, so a later report can compare accuracy. Three read-only crosswalk subagents each read raw code past 200k context.
 - Subagents: copy check scripts a subagent wrote in its scratchpad into a kept folder before they can vanish (from what worked).
-- Handoffs: ~10 KB is a soft limit, so don't spend calls trimming a few percent over it. A block rewritten by slicing dropped a binding decision unnoticed: print the removed lines first and assert that every binding or decided line survives.
+- Handoffs: ~10 KB is a soft limit, so don't spend calls trimming a few percent over it.
+
+From the two late reports (folded in 2026-12-23):
+
+- Checks: after copying or transforming a script into the repo, run it, or at least parse it, before a plan or handoff cites it. A `sed` on the way in left an unterminated string in a kept probe. Probes that take their paths as arguments can be kept with a plain `cp`.
+- CLI: `cost --session` splits context growth into own output and the rest.
+- Shell: zsh reads `$t[ >/]` as an array subscript ("bad math expression", reproduced 2026-12-23); write `${t}[`.
+- Headless browser: a loading placeholder counts as text, so wait for the real content; a `goto` that changes only the `#hash` doesn't reload the page, so open a fresh one per route.
+- Checks: before writing a lint, tally the elements, attributes and value strings it will meet; tune a noisy check on 7–10 sampled rows while asserting that the known hits stay in.
 
 ## Still open
 
