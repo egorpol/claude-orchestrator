@@ -1171,13 +1171,22 @@ class TestListPrice(unittest.TestCase):
         self.assertEqual(cost.model_price("claude-haiku-5-5-20261002", prices)["tag"], "long")
         self.assertIsNone(cost.model_price("claude-haiku-5-50", self.prices))
 
+    def test_shipped_prices_cover_current_models(self):
+        call = {"input": 10**6, "output": 10**6, "cache_read": 10**6, "cache_creation": 2 * 10**6,
+                "cache_write_5m": 10**6, "cache_write_1h": 10**6, "cache_write_unsplit": 0}
+        for model, want in (("claude-opus-5-6", 37.2), ("claude-fable-5-2", 74.2),
+                            ("claude-sonnet-5-6", 18.6), ("claude-sonnet-5-5", 18.6)):
+            usd, reason = cost.price_call({**call, "model": model}, self.prices)
+            self.assertIsNone(reason)
+            self.assertAlmostEqual(usd, want, places=9)
+
     def test_empty_or_all_unpriced_and_catalog_fallback(self):
         self.write(self.path)
         summary = self.summary()
         self.assertIsNone(summary["usd"])
         self.assertEqual((summary["usd_main"], summary["usd_subagents"]), (0.0, 0.0))
         self.assertEqual(summary["by_model"], [])
-        self.assertEqual(summary["prices_as_of"], "2026-10-06")
+        self.assertEqual(summary["prices_as_of"], "2026-12-10")
         self.write(self.path, self.assistant("unknown", model=None))
         summary = self.summary()
         self.assertIsNone(summary["usd"])
@@ -1215,8 +1224,8 @@ class TestListPrice(unittest.TestCase):
             "idle rebuilds (gap >= 60 min): none", "next call re-reads ≈ 1.1k tokens",
             "fresh session here starts ≈ unknown",
         ])
-        self.assertIn("list price: $0.00  (main $0.00, subagents $0.00; prices as of 2026-10-06)", text)
-        self.assertIn("by model: (prices as of 2026-10-06; USD)", text)
+        self.assertIn("list price: $0.00  (main $0.00, subagents $0.00; prices as of 2026-12-10)", text)
+        self.assertIn("by model: (prices as of 2026-12-10; USD)", text)
         self.assertIsNone(payload["fresh_start"])
 
 class TestUntilAndPreregCap(unittest.TestCase):

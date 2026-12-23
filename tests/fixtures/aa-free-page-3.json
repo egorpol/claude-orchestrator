@@ -10,8 +10,8 @@
   },
   "data": [
     {
-      "slug": "claude-sonnet-5-5-high",
-      "name": "Invented Sonnet (High)",
+      "slug": "claude-sonnet-5-6-medium",
+      "name": "Invented Sonnet (Medium)",
       "model_creator": {
         "name": "Synthetic Lab"
       },

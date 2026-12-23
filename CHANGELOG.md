@@ -6,6 +6,11 @@ The default install symlinks the skills into `~/.claude/skills/`, so an installe
 
 ## [Unreleased]
 
+### Changed
+
+- `delegate cost` prices Claude Opus 5.6, Fable 5.2, Sonnet 5.6 and Sonnet 5.5, which it listed as unpriced (rates as of 2026-12-10).
+- The `claude-sonnet` delegate is rated as Sonnet 5.6 at medium effort, the model and effort that the Agent tool's `sonnet` alias now starts; it was Sonnet 5.5 at high.
+
 ## [0.4.0] - 2026-11-23
 
 Everything from 2026-11-10 to 11-23. The larger changes: ratings read only Artificial Analysis's free API with your own key, and the repo ships no AA data (the leaderboard page scrape is gone, and the copied figures were removed from the history, so every commit has a new SHA and the earlier tags moved); `install.sh --uninstall`, with reinstalls and uninstalls that still work after the checkout moves; the Codex delegates on GPT-6.2 Sol and Astra; `hooks/context-guard.py` giving the spare-quota line and the delegation nudge without the session-mode hook; and README reporting the control-session experiment as read after the freeze: inconclusive, so no saving is claimed. Four fixes make `delegate cleanup` safer: it refuses to delete work it can't account for, and `--force` still finishes when git has lost track of the worktree. Each followup round and each review now keeps its own patch.

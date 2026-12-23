@@ -171,7 +171,7 @@ class TestReport(unittest.TestCase):
             "cost_units": round(summary["cost_units"]),
             "idle_rebuilds": summary["idle_rebuilds"], "quota_end": None,
             "quota_lag_min": None,
-            "usd_list_price": None, "subagent_calls": 0, "prices_as_of": "2026-10-06",
+            "usd_list_price": None, "subagent_calls": 0, "prices_as_of": "2026-12-10",
             "prompts": [
                 {"timestamp": "2026-10-10T20:59:00Z", "context": 1201010, "guard": None},
                 {"timestamp": "2026-10-10T21:58:01Z", "context": 2055, "guard": "nudge"},
@@ -991,7 +991,7 @@ class TestReport(unittest.TestCase):
                 self.assertEqual(row[key], value, key)
         self.assertEqual(row["subagent_calls"], 1)
         self.assertEqual(row["usd_list_price"], 0.2501)  # round only the final total
-        self.assertEqual(row["prices_as_of"], "2026-10-06")
+        self.assertEqual(row["prices_as_of"], "2026-12-10")
         self.assertIsInstance(row["usd_list_price"], float)
         self.assertEqual(row["subagents"], {
             "transcripts": 1, "calls": 1, "input": 10, "cache_read": 1006,

@@ -2,6 +2,10 @@
 
 Facts tested live, dated, so a reader can tell what may have changed since.
 
+## 2026-12-23
+
+- **The Agent tool's `sonnet` alias starts Sonnet 5.6 at medium effort.** With Claude Code 2.1.354 and an Opus 5.6 main session, one subagent call with `model: sonnet` and no `effort` recorded `claude-sonnet-5-6` and `"effort":"medium"` in its transcript. The session's own effort setting was not varied, so a session at another effort may pass that on instead.
+
 ## 2026-11-23
 
 - **Without the session-mode hook, context-guard gives the first-prompt spare-quota line and the `--rules` import carries the rules.** On the maintainer's machine the three `session-mode.py` entries came out of `~/.claude/settings.json` and `./install.sh --rules` added the `rules/orchestrator.md` import to the user-level `CLAUDE.md`. A fresh session opened afterwards got no row in `sessions.jsonl`. Its first typed prompt got `Delegate pools ahead of pace (reading 0m ago): Codex 7d 98% left (pace 1.0x; …)` as UserPromptSubmit context; Codex 7d was just ahead of pace (1.01 unrounded, which prints as 1.0x). The request carried the user-level `CLAUDE.md` with its `# Session rules` section, and the session answered yes to seeing both.
