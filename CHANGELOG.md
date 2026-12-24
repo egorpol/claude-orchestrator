@@ -6,6 +6,11 @@ The default install symlinks the skills into `~/.claude/skills/`, so an installe
 
 ## [Unreleased]
 
+### Added
+
+- `delegate handoff-check [FILE] [--json]` checks the paths that a handoff names in code spans, fences and links, without running anything. It exits 1 for a `/tmp/claude-*` path, a `.py` file that doesn't parse or a missing path that a command reads; other missing paths are listed as `check` and don't change the exit code. Only paths are checked: a dead id or name (`--dump r020`) is not caught, and a relative path after a `cd` it can't resolve is skipped.
+- `/next` runs `delegate handoff-check` when it starts and again after the handoff is refreshed.
+
 ### Changed
 
 - `delegate cost` prices Claude Opus 5.6, Fable 5.2, Sonnet 5.6 and Sonnet 5.5, which it listed as unpriced (rates as of 2026-12-10).
